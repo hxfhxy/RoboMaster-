@@ -1,0 +1,8 @@
+build/
+install/
+log/
+.vscode/
+
+# 迈德威视客户端运行时数据
+src/Camera/
+*.mvdat

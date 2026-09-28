@@ -1,17 +1,17 @@
 致谢
 
 本项目数字识别模块使用了由 Chengfu Zou 提供的预训练模型。
-模型来源： [https://github.com/baiyeweiguang/Number-Classifier-for-RoboMaster.git]
+模型来源：[Number-Classifier-for-RoboMaster](https://github.com/baiyeweiguang/Number-Classifier-for-RoboMaster)
 
 模型架构： LeNet-5 
 
 感谢： 感谢原作者在 RoboMaster 视觉算法上的开源贡献。
 
-本项目的视觉识别框架参考了 Chen Jun 的开源项目 [(https://github.com/chenjunnn/rm_auto_aim.git)。](https://github.com/chenjunnn/rm_vision.git)
+本项目的视觉识别框架参考了 Chen Jun 的开源项目 [rm_vision](https://github.com/chenjunnn/rm_vision) 与 [rm_auto_aim](https://github.com/chenjunnn/rm_auto_aim)。
 
 特别感谢陈君大佬对 RoboMaster 算法开源生态的贡献。
 
-# ArmorDetector4
+# RoboMaster Vision Armor
 
 基于 ROS2 Humble 的装甲板视觉识别系统。使用 OpenCV DNN 和传统计算机视觉算法进行灯条检测和装甲板匹配，通过 PnP 算法解算姿态，并与电控系统通信。
 
@@ -25,12 +25,12 @@
 
 ### 启动工业相机检测
 ```
-ros2 launch cpp08_armor_detector armor_launch_galaxy.py
+ros2 launch armor_detector armor_launch_galaxy.py
 ```
 
-### 启动 USB 相机检测
+### 启动本地视频检测
 ```
-ros2 launch cpp08_armor_detector armor_camera_launch.py
+ros2 launch armor_detector armor_camera_launch.py video_path:=/path/to/video.mp4
 ```
 
 节点订阅图像话题，发布检测结果，并通过串口通信。
@@ -53,7 +53,7 @@ ros2 launch cpp08_armor_detector armor_camera_launch.py
 
 ### ArmorTarget.msg - 识别结果消息
 
-```protobuf
+```text
 std_msgs/Header header               # ROS消息头（时间戳、坐标系）
 bool is_detected                     # 是否成功识别装甲板
 float32 yaw                          # 偏航角 [度]
@@ -108,7 +108,7 @@ float32 center_y                     # 装甲板中心像素 Y坐标
 |---------|----------|------|
 | 本地视频 | 默认 | MP4视频文件循环播放 |
 | USB相机 | 默认 | 系统V4L2设备 |
-| 迈德威视 | `ARMOR_TRACKER_USE_MVSDK=ON` | 工业相机SDK支持 |
+| 迈德威视 | 功能包 `mindvision_camera` | 工业相机驱动，默认识别包不链接该 SDK |
 
 ---
 
@@ -178,7 +178,7 @@ option(ARMOR_TRACKER_USE_MVSDK "Use MindVision Industrial Camera SDK" ON)
 
 ```bash
 # 切换到工作空间根目录
-cd ~/ArmorDetector1
+cd <本仓库根目录>
 
 # 清除旧的编译数据（可选）
 rm -rf build install log
@@ -190,10 +190,10 @@ sudo apt-get install ros-humble-sensor-msgs ros-humble-cv-bridge
 ### 2. 编译项目
 
 ```bash
-cd ~/ArmorDetector1
+cd <本仓库根目录>
 
 # 方式1：仅编译此功能包
-colcon build --packages-select cpp08_armor_detector
+colcon build --packages-select armor_detector
 
 # 方式2：编译整个工作空间
 colcon build
@@ -202,11 +202,11 @@ colcon build
 **编译选项：**
 ```bash
 # 启用迈德威视SDK支持
-colcon build --packages-select cpp08_armor_detector \
+colcon build --packages-select armor_detector \
   -DARMOR_TRACKER_USE_MVSDK=ON
 
 # 启用调试信息和日志
-colcon build --packages-select cpp08_armor_detector \
+colcon build --packages-select armor_detector \
   -DCMAKE_BUILD_TYPE=Debug
 ```
 
@@ -214,7 +214,7 @@ colcon build --packages-select cpp08_armor_detector \
 
 ```bash
 # 设置ROS环境
-source ~/ArmorDetector1/install/setup.bash
+source install/setup.bash
 
 # 验证环境
 echo $AMENT_PREFIX_PATH
@@ -222,26 +222,26 @@ echo $AMENT_PREFIX_PATH
 
 ### 4. 运行节点
 
-**标准启动（USB相机/视频文件）：**
+**本地视频：**
 ```bash
-ros2 launch cpp08_armor_detector armor_camera_launch.py
+ros2 launch armor_detector armor_camera_launch.py video_path:=/path/to/video.mp4
 ```
 
 **大恒相机启动：**
 ```bash
-ros2 launch cpp08_armor_detector armor_launch_galaxy.py
+ros2 launch armor_detector armor_launch_galaxy.py
 ```
 
 **手动启动两个终端：**
 
 终端1（图像采集）：
 ```bash
-ros2 run cpp08_armor_detector camera_node
+ros2 run armor_detector camera_node
 ```
 
 终端2（识别处理）：
 ```bash
-ros2 run cpp08_armor_detector detect_node
+ros2 run armor_detector detect_node
 ```
 
 ### 5. 查看识别结果
@@ -277,10 +277,10 @@ ros2 run rqt_image_view rqt_image_view
 ROS_LOG_DIR=/tmp colcon log view --last
 
 # 实时监控日志
-ros2 run cpp08_armor_detector detect_node --ros-args --log-level INFO
+ros2 run armor_detector detect_node --ros-args --log-level INFO
 
 # 详细调试日志
-ros2 run cpp08_armor_detector detect_node --ros-args --log-level DEBUG
+ros2 run armor_detector detect_node --ros-args --log-level DEBUG
 ```
 
 ---
@@ -320,7 +320,7 @@ ros2 run cpp08_armor_detector detect_node --ros-args --log-level DEBUG
 
 ```cpp
 // 核心检测接口
-cpp08_armor_detector::msg::ArmorTarget detect(const cv::Mat& img);
+armor_detector::msg::ArmorTarget detect(const cv::Mat& img);
 
 // 获取识别结果
 float getTargetYaw();

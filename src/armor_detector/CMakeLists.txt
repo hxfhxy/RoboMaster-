@@ -11,7 +11,7 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_COMPILER_ID MATCHES "Clang")
 endif()
 
 # ==================== 0. 外部库开关与宏定义 ====================
-option(ARMOR_TRACKER_USE_MVSDK "Use MindVision Industrial Camera SDK" OFF)
+option(ARMOR_DETECTOR_USE_MVSDK "Use MindVision Industrial Camera SDK" OFF)
 
 # ==================== 1. 查找所有依赖 ====================
 find_package(ament_cmake REQUIRED)
@@ -55,8 +55,8 @@ target_link_libraries(camera_node Eigen3::Eigen)
 # 添加rosidl依赖
 add_dependencies(camera_node ${cpp_typesupport_target})
 
-if(ARMOR_TRACKER_USE_MVSDK)
-  target_compile_definitions(camera_node PRIVATE ARMOR_TRACKER_USE_MVSDK)
+if(ARMOR_DETECTOR_USE_MVSDK)
+  target_compile_definitions(camera_node PRIVATE ARMOR_DETECTOR_USE_MVSDK)
   target_link_libraries(camera_node MVSDK) 
   message(STATUS ">>>> [Building with MindVision SDK Support] <<<<")
 else()

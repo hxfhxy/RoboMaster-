@@ -167,7 +167,7 @@ find_package(Eigen3 REQUIRED)
 find_package(cv_bridge REQUIRED)
 
 # 可选：迈德威视SDK
-option(ARMOR_TRACKER_USE_MVSDK "Use MindVision Industrial Camera SDK" ON)
+option(ARMOR_DETECTOR_USE_MVSDK "Use MindVision Industrial Camera SDK" ON)
 ```
 
 ---
@@ -203,7 +203,7 @@ colcon build
 ```bash
 # 启用迈德威视SDK支持
 colcon build --packages-select armor_detector \
-  -DARMOR_TRACKER_USE_MVSDK=ON
+  -DARMOR_DETECTOR_USE_MVSDK=ON
 
 # 启用调试信息和日志
 colcon build --packages-select armor_detector \

@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <opencv2/opencv.hpp>
 
-#if defined(ARMOR_TRACKER_USE_MVSDK)
+#if defined(ARMOR_DETECTOR_USE_MVSDK)
 #include "CameraApi.h"
 #endif
 
@@ -32,7 +32,7 @@ public:
 };
 
 // ---------------------- MVSDK 后端 ----------------------
-#if defined(ARMOR_TRACKER_USE_MVSDK)
+#if defined(ARMOR_DETECTOR_USE_MVSDK)
 class MvCameraBackend : public ICameraBackend
 {
 public:
@@ -47,7 +47,7 @@ private:
     std::vector<unsigned char> rgb_buffer_;
     bool initialized_ = false;
 };
-#endif // ARMOR_TRACKER_USE_MVSDK
+#endif // ARMOR_DETECTOR_USE_MVSDK
 
 // ---------------------- OpenCV 后端 ----------------------
 class OpenCvCameraBackend : public ICameraBackend

@@ -4,7 +4,7 @@ namespace armor_camera
 {
 
 // ==================== MVSDK 后端实现 ====================
-#if defined(ARMOR_TRACKER_USE_MVSDK)
+#if defined(ARMOR_DETECTOR_USE_MVSDK)
 
 MvCameraBackend::~MvCameraBackend()
 {
@@ -119,7 +119,7 @@ void MvCameraBackend::release()
     rgb_buffer_.clear();
 }
 
-#endif // ARMOR_TRACKER_USE_MVSDK
+#endif // ARMOR_DETECTOR_USE_MVSDK
 
 // ==================== OpenCV 后端实现 ====================
 
@@ -163,7 +163,7 @@ void OpenCvCameraBackend::release()
 ArmorCameraCapture::ArmorCameraCapture(const CameraConfig& cfg)
     : config_(cfg)
 {
-#if defined(ARMOR_TRACKER_USE_MVSDK)
+#if defined(ARMOR_DETECTOR_USE_MVSDK)
     backend_ = std::make_unique<MvCameraBackend>();
 #else
     backend_ = std::make_unique<OpenCvCameraBackend>();
